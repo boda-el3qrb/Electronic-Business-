@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العقرب السندال</title>
+<meta name="claude:search" content="العقرب السندال: منصة مذاكرة تفاعلية عربية بتصميم هادئ مسطح. تحتوي على ملخصات الفصول السبعة وأهم الأجزاء والأرقام وبنك أسئلة تفاعلي بتصحيح فوري. ألوان أسود وسماوي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020608;--card:#071317;--line:#0e3a44;--cy:#35e6ff;--cy2:#7ff3ff;--tx:#e6fbff;--mut:#8db6bd;--ok:#3dffa8;--bad:#ff5c7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;line-height:1.8}
+#rain{position:fixed;inset:0;z-index:0;opacity:.22;pointer-events:none}
+main,header,nav{position:relative;z-index:1}
+.hero{text-align:center;padding:64px 16px 32px}
+.hero h1{font-size:clamp(30px,6vw,56px);font-weight:900;margin:0;background:linear-gradient(90deg,#fff,var(--cy),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(53,230,255,.25)}
+.hero p{color:var(--mut);max-width:560px;margin:12px auto 0}
+.tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:24px 16px}
+.tab{background:linear-gradient(160deg,#08202a,#030c10);border:1px solid var(--line);color:var(--tx);padding:18px 26px;border-radius:14px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;min-width:200px;transition:.25s}
+.tab small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.tab:hover,.tab:focus-visible{border-color:var(--cy);box-shadow:0 0 28px rgba(53,230,255,.3);outline:none;transform:translateY(-3px)}
+.sec{max-width:980px;margin:0 auto;padding:36px 16px;scroll-margin-top:20px}
+.sec>h2{font-size:30px;font-weight:900;color:var(--cy);margin:0 0 4px;text-shadow:0 0 24px rgba(53,230,255,.35)}
+.sec>.sub{color:var(--mut);margin:0 0 22px}
+.ch{background:linear-gradient(170deg,var(--card),#030b0e);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
+.ch h3{margin:0 0 10px;font-size:21px;color:var(--cy2)}
+.ch ul{margin:8px 0;padding-inline-start:20px}.ch li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:14px;border:1px dashed var(--line);border-radius:12px;background:rgba(53,230,255,.04)}
+.flow span{background:#0a2a33;border:1px solid var(--cy);border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px}
+.flow i{color:var(--cy);font-style:normal}
+.cheer{margin-top:14px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(53,230,255,.16),transparent);border-inline-start:4px solid var(--cy);font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.num{background:#041016;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.num b{display:block;font-size:26px;color:var(--cy);font-weight:900;direction:ltr}
+.num span{font-size:13px;color:var(--mut)}
+.hot{background:#04151b;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.hot h4{margin:0 0 8px;color:var(--cy2)}
+.hot li{margin:3px 0}
+.eq{direction:ltr;text-align:center;background:#02090c;border:1px solid var(--cy);border-radius:10px;padding:8px;color:var(--cy2);font-weight:700;margin:8px 0}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.pill{border:1px solid var(--line);background:#06161b;color:var(--tx);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+.pill.on{background:var(--cy);color:#00161b;font-weight:800;border-color:var(--cy)}
+.score{margin-inline-start:auto;color:var(--cy);font-weight:800}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.q p{margin:0 0 10px;font-weight:700}
+.opt{display:block;width:100%;text-align:start;background:#041016;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 14px;margin:6px 0;font:inherit;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--cy)}
+.opt.right{border-color:var(--ok);background:rgba(61,255,168,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,92,122,.12)}
+.why{display:none;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(53,230,255,.07);color:var(--cy2);font-size:15px}
+.why.show{display:block}
+.bar{height:8px;background:#06161b;border-radius:9px;overflow:hidden;margin-bottom:18px}.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--cy),#fff);transition:width .4s}
+footer{text-align:center;color:var(--mut);padding:40px 16px 60px}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--cy);color:#00161b;border:0;border-radius:50%;width:46px;height:46px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(53,230,255,.5)}
+.logo{font-size:54px;line-height:1;margin-bottom:6px}
+.hero{padding:34px 16px 6px}
+.hero h1{background:none;-webkit-text-fill-color:currentColor;color:#7ff3ff;font-weight:800;font-size:clamp(24px,4.5vw,36px);transform:none;text-shadow:1px 1px 0 #1d8fa0,2px 2px 0 #167586,3px 4px 6px rgba(0,0,0,.55)}
+.hero p{font-size:15px}
+.tab{padding:12px 20px;font-size:16px;min-width:170px}
+.tab.on{border-color:var(--cy);background:#0a1d22}
+.sec{display:none}
+.sec.on{display:block}
+.sec>h2{text-shadow:none}
+.tab,.ch,.hot,.q{background:var(--card);border-radius:10px}
+.tab{transition:none}
+.tab:hover,.tab:focus-visible{box-shadow:none;transform:none;background:#0a1d22}
+.cheer{background:#0a1d22;border-radius:8px}
+.flow{background:transparent;border-style:solid}
+.num,.opt{border-radius:8px}
+.fab{box-shadow:none}
+.bar div{background:var(--cy)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tab{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="hero">
+<h1>العقرب السندال</h1>
+<p>مراجعة الفاينل في مكان واحد: ملخصات، أهم الأجزاء، وبنك أسئلة تفاعلي. اختر قسمك وابدأ.</p>
+</header>
+<nav class="tabs">
+<button class="tab" data-go="sum">الملخصات<small>7 فصول برسومات توضيحية</small></button>
+<button class="tab" data-go="key">أهم الأجزاء<small>الأرقام والمعادلات والقواعد</small></button>
+<button class="tab" data-go="bank">بنك الأسئلة<small>اختبر نفسك بتصحيح فوري</small></button>
+</nav>
+<main>
+
+<section class="sec" id="sum">
+<h2>الملخصات</h2>
+<div class="ch"><h3>الفصل 1: الأعمال الإلكترونية والتجارة الإلكترونية</h3>
+<ul><li>الأعمال الإلكترونية أوسع: تشمل ERP وCRM وSCM وHRM، والتجارة الإلكترونية جزء منها.</li><li>التجارة حسب الرقمنة: تقليدية، جزئية، بحتة.</li><li>المنظورات الأربعة: الاتصالات، عمليات الأعمال، الخدمات، الإنترنت.</li><li>الخصائص الثمانية: الوصول الشامل Ubiquity، الوصول العالمي، المعايير العالمية، ثراء المعلومات، التفاعلية، كثافة المعلومات، التخصيص، التقنية الاجتماعية.</li><li>مصفوفة كوبل: 9 أنماط بين G وB وC، وB2B يمثل نحو 80% عالمياً.</li><li>الأمن والثقة: SSL/TLS وPCI DSS و3D Secure 2.0 وAES-256، ومن التهديدات DDoS وSQL Injection وXSS.</li><li>دراسات الحالة: Amazon ونون وAlibaba وShopify.</li></ul>
+<div class="flow"><span>EDI</span><i>◂</i><span>الإنترنت</span><i>◂</i><span>المحمول</span><i>◂</i><span>Omnichannel</span><i>◂</i><span>الذكاء الاصطناعي</span></div>
+<div class="cheer">🚀 الفصل الأول هو الأساس. أتقنه وكل ما بعده يسهل.</div></div>
+<div class="ch"><h3>الفصل 2: التسويق الإلكتروني</h3>
+<ul><li>مقارنة بالتقليدي: تفاعلي ثنائي، قابل للقياس، أقل تكلفة بنحو 61%.</li><li>الخصائص الخمس: التفاعلية، القياس، التخصيص، التكلفة الفعالة، الوصول العالمي.</li><li>الخصوصية: الحل هو بيانات الطرف الأول والإعلانات السياقية.</li><li>تحديات الخصوصية: GDPR وiOS 14.5 وإلغاء Third-Party Cookies.</li><li>البريد الإلكتروني أعلى قناة ROI (42$ لكل 1$)، وزيادة الاحتفاظ 5% ترفع الأرباح 25–95%.</li><li>دراسات الحالة: Nike (DTC)، وGlossier (المجتمع أولاً)، وHubSpot (Inbound).</li></ul>
+<div class="flow"><span>وعي TOFU</span><i>◂</i><span>اعتبار MOFU</span><i>◂</i><span>قرار BOFU</span><i>◂</i><span>احتفاظ وولاء</span></div>
+<div class="cheer">💡 القمع التسويقي يتكرر في أسئلة كثيرة، احفظ ترتيبه.</div></div>
+<div class="ch"><h3>الفصل 3: البيئة الإلكترونية والسوشيال ميديا</h3>
+<ul><li>إدارة البيئة: مرونة رقمية، حوكمة، أمن مستمر، تجريب سريع، سمعة، شراكات.</li><li>المنصات: Facebook الأكثر انتشاراً، TikTok الأعلى تفاعلاً، LinkedIn للـ B2B.</li><li>المؤثرون الصغار Micro تفاعلهم أعلى بـ 60%.</li><li>مكونات البيئة: البنية التحتية، المنصات والقنوات، البيانات والتحليلات، المدفوعات والخدمات المساندة، الإطار القانوني والتنظيمي.</li><li>تيك توك: خوارزمية FYP تختبر الفيديو على 300–500 شخص قبل التوسيع.</li><li>انخفض الوصول العضوي على فيسبوك من 16% إلى 2.2%، وإعادة الاستهداف تزيد التحويل 70%.</li><li>معايير اختيار المؤثر: الملاءمة، الوصول، الصدى، التفاعل الحقيقي، السمعة.</li><li>القياس: نماذج الإسناد وUTM ودراسات رفع العلامة.</li></ul>
+<div class="flow"><span>5 محتوى مختار</span><i>+</i><span>3 أصلي</span><i>+</i><span>2 شخصي</span></div>
+<div class="cheer">🔥 قاعدة 5-3-2 سؤال مضمون تقريباً.</div></div>
+<div class="ch"><h3>الفصل 4: SEO والإعلانات الرقمية</h3>
+<ul><li>محرك البحث يعمل بأربع مراحل.</li><li>Core Web Vitals: ‏LCP أقل من 2.5 ثانية، ‏CLS أقل من 0.1.</li><li>الكلمات الطويلة Long-tail أعلى تحويلاً.</li><li>النيات الأربع للبحث: معلوماتية، تنقلية، تجارية، معاملاتية.</li><li>البحث المحلي: Relevance وProximity وProminence، وNAP يعني الاسم والعنوان والهاتف.</li><li>إعلانات Google: شبكة GDN تصل لأكثر من 90% من المستخدمين، وROAS = الإيراد ÷ الإنفاق الإعلاني.</li><li>ذكاء Google: RankBrain وBERT وMUM وSGE.</li></ul>
+<div class="flow"><span>Crawling</span><i>◂</i><span>Indexing</span><i>◂</i><span>Ranking</span><i>◂</i><span>Serving</span></div>
+<div class="cheer">🎯 ترتيب المراحل من أسهل الدرجات، خذها.</div></div>
+<div class="ch"><h3>الفصل 5: استراتيجية التسويق الرقمي والمحتوى والبريد</h3>
+<ul><li>7Ps الرقمي: أضاف People وProcess وPhysical Evidence.</li><li>الميزانية 70/20/10، والمحتوى 20% إنشاء و80% توزيع.</li><li>مصادقة البريد: SPF وDKIM وDMARC.</li><li>بناء الاستراتيجية: تحليل الوضع، Persona، عرض القيمة والتموضع، أهداف SMART، الميزانية، تحسين CRO.</li><li>قنوات المحتوى: مملوكة ومكتسبة ومدفوعة، والفيديو 82% من حركة الإنترنت.</li><li>سطر الموضوع يحدد 47% من قرارات الفتح، والسلة المتروكة تسترد 5–15%، وتنظف القائمة كل 3–6 أشهر.</li><li>البريد المؤتمت: فتح أعلى 70% وتحويل أعلى 152%.</li></ul>
+<div class="flow"><span>Attention</span><i>◂</i><span>Interest</span><i>◂</i><span>Desire</span><i>◂</i><span>Action</span></div>
+<div class="cheer">✨ AIDA تفتح لك أسئلة صح وخطأ كثيرة.</div></div>
+<div class="ch"><h3>الفصل 6: إدارة علاقات العملاء CRM</h3>
+<ul><li>CRM منظومة استراتيجية وثقافية وتقنية، وليس برنامجاً فقط.</li><li>الأنواع: تشغيلي، تحليلي، تعاوني.</li><li>جذب عميل جديد يكلف 5 إلى 7 أضعاف الاحتفاظ بعميل.</li><li>التحليلي يتنبأ بالتسرب وCLV، والتعاوني ينسق Omnichannel.</li><li>المؤشرات: CSAT وNPS وChurn Rate وCLV وFRT وResolution Time وRepeat Rate.</li><li>سوق CRM تجاوز 72 مليار دولار في 2024، والعائد 8.71$ لكل 1$.</li><li>تفشل 30–60% من المشاريع بسبب ضعف التخطيط أو مقاومة التغيير.</li></ul>
+<div class="flow"><span>الرؤية</span><i>◂</i><span>رحلة العميل</span><i>◂</i><span>البيانات</span><i>◂</i><span>الحل التقني</span><i>◂</i><span>التدريب</span><i>◂</i><span>Pilot والقياس</span></div>
+<div class="cheer">💪 الخطوات الست تُسأل بالترتيب، وأنت تحفظها الآن.</div></div>
+<div class="ch"><h3>الفصل 7: الأعمال الإلكترونية والتسويق الدولي</h3>
+<ul><li>أدوات البيانات: UN Comtrade وTrademap وMacMap وGlobal Trade Helpdesk.</li><li>تصنيف HS: دُشّن 1988، به 21 قسماً و99 فصلاً، و6 أرقام دولية.</li><li>الاستيراد CIF والتصدير FOB.</li><li>بحوث التسويق الدولي على مرحلتين: دخول السوق ثم التخطيطية.</li><li>Comtrade تغطي أكثر من 220 دولة وتقدر البيانات المفقودة بأسلوب المرآة.</li><li>تعريفات MacMap: MFN وتفضيلية وعامة وGSP، وقيمية ومحددة ومركبة ومتغيرة.</li><li>درجة التركز القريبة من 1 تعني تركزاً عالياً، والقريبة من 0 ضعيفاً.</li></ul>
+<div class="flow"><span>اختيار السوق</span><i>◂</i><span>حجم + ديناميكية + فعلية</span><i>◂</i><span>التعريفة MFN/تفضيلية</span></div>
+<div class="cheer">🏁 آخر فصل. أنت على خط النهاية، كمّل.</div></div>
+</section>
+
+<section class="sec" id="key">
+<h2>أهم الأجزاء</h2><p class="sub">الأرقام والمعادلات والقواعد الأكثر تكراراً في الأسئلة.</p>
+<div class="hot"><h4>أرقام لا تفوتك</h4><div class="nums">
+<div class="num"><b>6.3T$</b><span>التجارة الإلكترونية 2024</span></div>
+<div class="num"><b>80%</b><span>حصة B2B</span></div>
+<div class="num"><b>680B$</b><span>إنفاق الإعلانات الرقمية</span></div>
+<div class="num"><b>4200%</b><span>ROI البريد الإلكتروني</span></div>
+<div class="num"><b>25–95%</b><span>أرباح الاحتفاظ +5%</span></div>
+<div class="num"><b>8.71$</b><span>ROI لكل 1$ في CRM</span></div>
+<div class="num"><b>47%</b><span>أثر سطر الموضوع</span></div>
+<div class="num"><b>3:1</b><span>معيار CLV:CAC</span></div>
+</div></div>
+<div class="hot"><h4>معادلات</h4>
+<div class="eq">ROI = (العائد − التكلفة) ÷ التكلفة × 100%</div>
+<div class="eq">ترتيب الإعلان = العرض × نقاط الجودة</div>
+<div class="eq">CTR = النقرات ÷ الظهور × 100</div></div>
+<div class="hot"><h4>قواعد وتصنيفات</h4><ul>
+<li>الخصائص الثمانية للتجارة: Ubiquity، عالمي، معايير، ثراء، تفاعلية، كثافة، تخصيص، تقنية اجتماعية.</li>
+<li>5-3-2 للمحتوى، 70/20/10 للميزانية، 20/80 للإنشاء والتوزيع.</li>
+<li>النيات الأربع للبحث: معلوماتية، تنقلية، تجارية، معاملاتية.</li>
+<li>الدفع الآجل BNPL مثل Tamara وTabby، وأمن الدفع PCI DSS.</li>
+<li>Trademap: الميزان السالب بالأحمر يعني عجزاً، والتركز القريب من 1 تركز عالٍ.</li></ul>
+<div class="cheer">⭐ لو حفظت هذا القسم تضمن نسبة كبيرة من الدرجات.</div></div>
+<div class="hot"><h4>أرقام إضافية</h4><div class="nums">
+<div class="num"><b>3.07B</b><span>مستخدمو Facebook</span></div>
+<div class="num"><b>5.96%</b><span>تفاعل TikTok</span></div>
+<div class="num"><b>21.1B$</b><span>سوق المؤثرين</span></div>
+<div class="num"><b>70%</b><span>زيادة التحويل بإعادة الاستهداف</span></div>
+<div class="num"><b>16%→2.2%</b><span>الوصول العضوي فيسبوك</span></div>
+<div class="num"><b>107.5B$</b><span>سوق AI في التسويق 2028</span></div>
+<div class="num"><b>72B$</b><span>سوق CRM 2024</span></div>
+<div class="num"><b>23.8%</b><span>حصة Salesforce</span></div>
+<div class="num"><b>108%</b><span>رفع Prime لـ CLV</span></div>
+<div class="num"><b>35%</b><span>نمو مصر السنوي</span></div>
+<div class="num"><b>18B$</b><span>سوق السعودية</span></div>
+<div class="num"><b>35M+</b><span>مواقع GDN</span></div>
+</div></div>
+<div class="hot"><h4>Core Web Vitals وSEO</h4><div class="nums">
+<div class="num"><b>&lt; 2.5s</b><span>LCP</span></div>
+<div class="num"><b>&lt; 100ms</b><span>FID / INP</span></div>
+<div class="num"><b>&lt; 0.1</b><span>CLS</span></div>
+</div><div class="flow"><span>Crawling</span><i>◂</i><span>Indexing</span><i>◂</i><span>Ranking</span><i>◂</i><span>Serving</span></div>
+<ul><li>البحث المحلي: Relevance وProximity وProminence.</li><li>Long-tail تحويل 5–10% ومنافسة أقل.</li></ul></div>
+<div class="hot"><h4>ترتيبات للحفظ</h4>
+<div class="flow"><span>الرؤية</span><i>◂</i><span>رحلة العميل</span><i>◂</i><span>البيانات</span><i>◂</i><span>الحل التقني</span><i>◂</i><span>التدريب</span><i>◂</i><span>Pilot</span></div>
+<div class="flow"><span>Attention</span><i>◂</i><span>Interest</span><i>◂</i><span>Desire</span><i>◂</i><span>Action</span></div>
+<div class="flow"><span>TOFU وعي</span><i>◂</i><span>MOFU اعتبار</span><i>◂</i><span>BOFU قرار</span><i>◂</i><span>احتفاظ</span></div></div>
+<div class="hot"><h4>تصنيف HS والتجارة الدولية</h4><div class="nums">
+<div class="num"><b>1988</b><span>تدشين HS</span></div>
+<div class="num"><b>21 / 99</b><span>أقسام / فصول</span></div>
+<div class="num"><b>6</b><span>أرقام دولية منسقة</span></div>
+<div class="num"><b>220+</b><span>دولة في Comtrade</span></div>
+<div class="num"><b>11</b><span>وكالة في Global Trade Helpdesk</span></div>
+</div><ul><li>الاستيراد CIF والتصدير FOB.</li><li>MacMap: MFN وتفضيلية وعامة وGSP.</li></ul></div>
+<div class="hot"><h4>فخاخ شائعة في الامتحان</h4><ul>
+<li>ROI = (العائد − التكلفة) ÷ التكلفة، وليس العائد ÷ التكلفة.</li>
+<li>20/80: العشرون للإنشاء والثمانون للتوزيع.</li>
+<li>Web 1.0 ثابتة، وUGC ظهر في Web 2.0.</li>
+<li>Attention لجذب الانتباه، وDesire لخلق الرغبة.</li>
+<li>الميزان السالب الأحمر في Trademap = عجز.</li>
+<li>بيع منتج مادي أونلاين = تجارة إلكترونية جزئية.</li>
+<li>السعودية الأكبر سوقاً، ومصر الأسرع نمواً.</li>
+<li>شراء قوائم البريد ممنوع ويضر السمعة.</li></ul></div>
+</section>
+
+<section class="sec" id="bank">
+<h2>بنك الأسئلة</h2><p class="sub">اضغط على الإجابة وسيظهر التصحيح والتعليل فوراً.</p>
+<div class="top" id="filters"></div>
+<div class="bar"><div id="prog"></div></div>
+<div id="qs"></div>
+</section>
+</main>
+<footer>بالتوفيق في الفاينل 🌟</footer>
+<button class="fab" id="up" aria-label="للأعلى">↑</button>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.go)});document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t===b)});document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})})});
+document.getElementById('up').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+
+/* [chapter, question, options, correct index, explanation] ; tf = true/false */
+var Q=[
+[1,'أي من التالي أوسع نطاقاً؟',['التجارة الإلكترونية','الأعمال الإلكترونية','التجارة المحمولة','التسويق بالعمولة'],1,'الأعمال الإلكترونية تشمل رقمنة كل العمليات الداخلية والخارجية.'],
+[1,'بيع منتج مادي عبر الإنترنت مع توصيله مادياً يُعد تجارة إلكترونية بحتة.',['صح','خطأ'],1,'هي تجارة جزئية لأن بعض عناصرها رقمي وبعضها مادي.'],
+[1,'أي خاصية تعني الوصول للمتجر من أي مكان وفي أي وقت؟',['كثافة المعلومات','الوصول الشامل Ubiquity','التخصيص','التقنية الاجتماعية'],1,'Ubiquity تلغي الحدود الجغرافية والزمنية.'],
+[1,'في مصفوفة كوبل، C2B تعني:',['بيع الشركات للمستهلك','تقديم الأفراد خدمات ومحتوى للشركات كالعمل الحر','تنسيق حكومي','سداد الضرائب'],1,'مثل منصات العمل الحر Upwork.'],
+[1,'في الشرق الأوسط 2024 كانت مصر الأكبر قيمة والإمارات الأسرع نمواً.',['صح','خطأ'],1,'السعودية الأكبر، ومصر الأسرع نمواً بمعدل 35%.'],
+[2,'أي قناة تحقق أعلى ROI؟',['PPC','البريد الإلكتروني','المؤثرون','الإعلانات المصورة'],1,'البريد يحقق 4200%.'],
+[2,'ROI = (العائد ÷ التكلفة) × 100%.',['صح','خطأ'],1,'المعادلة الصحيحة: (العائد − التكلفة) ÷ التكلفة × 100%.'],
+[2,'زيادة الاحتفاظ بالعملاء 5% تزيد الأرباح بنسبة:',['5–10%','25–95%','10–15%','2–3%'],1,'إحصائية صريحة في مرحلة الاحتفاظ والولاء.'],
+[2,'الحل لمواجهة إلغاء Third-Party Cookies هو:',['شراء قوائم','First-Party Data والإعلانات السياقية','إيقاف القياس','إعلانات عشوائية'],1,'تحافظ على الاستهداف مع احترام الخصوصية.'],
+[3,'في قاعدة 5-3-2 يمثل الرقم 5:',['محتوى أصلي','محتوى مختار من مصادر أخرى','محتوى شخصي','إعلانات ممولة'],1,'5 مختار، 3 أصلي، 2 شخصي.'],
+[3,'أفضل منصة للتسويق B2B:',['TikTok','LinkedIn','Snapchat','Pinterest'],1,'LinkedIn يضم 80% من العملاء المحتملين B2B.'],
+[3,'تيك توك يختبر الفيديو أولاً على 300–500 شخص.',['صح','خطأ'],0,'هذا نص خوارزمية FYP.'],
+[3,'أي تصنيف مؤثرين تفاعله أعلى بـ 60% من المشاهير؟',['Mega','Macro','Micro','Celebrity'],2,'المؤثرون الصغار Micro.'],
+[4,'الترتيب الصحيح لمراحل محرك البحث:',['فهرسة ثم زحف ثم عرض ثم ترتيب','زحف ثم فهرسة ثم ترتيب ثم عرض','ترتيب ثم زحف ثم فهرسة ثم عرض','عرض ثم فهرسة ثم زحف ثم ترتيب'],1,'Crawling ثم Indexing ثم Ranking ثم Serving.'],
+[4,'المعيار المثالي لـ LCP:',['أكبر من 4 ثوانٍ','أقل من 2.5 ثانية','أقل من 0.1','300 مللي ثانية'],1,'LCP يقيس تحميل أكبر عنصر مرئي.'],
+[4,'أعلى معدل تحويل (5–10%) ومنافسة منخفضة:',['Head','Body','Long-tail','Brand'],2,'الكلمات الطويلة أكثر تحديداً وأقرب للشراء.'],
+[4,'ترتيب الإعلان في Google Ads =',['العرض ÷ الجودة','العرض × نقاط الجودة','الميزانية + CTR','CPA × ROAS'],1,'ترتيب الإعلان = العرض × نقاط الجودة.'],
+[5,'العناصر التي أضافها 7Ps الرقمي:',['الأشخاص والعمليات والدليل المادي','التغليف والنقل والجمارك','الضرائب والتأمين والعقود','المخزون والائتمان والفروع'],0,'People وProcess وPhysical Evidence.'],
+[5,'قاعدة 20/80 تعني 80% للإنشاء و20% للتوزيع.',['صح','خطأ'],1,'العكس: 20% إنشاء و80% توزيع وترويج.'],
+[5,'بروتوكولات مصادقة النطاق لتحسين قابلية التسليم:',['SPF وDKIM وDMARC','FTP وSMTP','HTML وCSS','QR وNFC'],0,'تعزز الوصول لصندوق الوارد.'],
+[5,'قناة المحتوى التي تمنح تحكماً كاملاً وتكلفة منخفضة لكنها بطيئة النمو:',['المدفوعة','المملوكة','المكتسبة','العشوائية'],1,'الموقع والمدونة وقائمة البريد والتطبيق.'],
+[6,'تكلفة اكتساب عميل جديد تفوق الاحتفاظ بعميل حالي بـ:',['1–2 أضعاف','5–7 أضعاف','20–30 ضعفاً','لا فرق'],1,'الاحتفاظ أولوية استراتيجية.'],
+[6,'CRM مجرد برنامج تقني.',['صح','خطأ'],1,'هو منظومة تشمل استراتيجية وثقافة وتقنية ومقاييس.'],
+[6,'النوع الذي يؤتمت الأنشطة اليومية:',['التحليلي','التشغيلي','التعاوني','الجغرافي'],1,'التشغيلي يرفع الكفاءة والسرعة.'],
+[6,'الخطوة الأخيرة من خطوات تطبيق CRM:',['توحيد البيانات','الإطلاق التدريجي Pilot والقياس','تحليل رحلة العميل','تحديد الرؤية'],1,'يبدأ صغيراً ثم يتوسع مع القياس.'],
+[6,'المعيار الجيد لـ CLV:CAC:',['أقل من 1:1','أكبر من 3:1','1:2','0.5:1'],1,'يعكس ربحية العلاقة مع العميل.'],
+[7,'تصنيف HS يضم:',['10 أقسام و50 فصلاً','21 قسماً و99 فصلاً','5 أقسام و20 فصلاً','30 قسماً و120 فصلاً'],1,'دُشّن عام 1988، ومنسق دولياً حتى 6 أرقام.'],
+[7,'في Trademap يُسجل الاستيراد على أساس:',['FOB','CIF','EXW','DDP'],1,'الاستيراد CIF والتصدير FOB.'],
+[7,'العلامة السالبة الحمراء في الميزان التجاري تدل على فائض.',['صح','خطأ'],1,'تدل على عجز، والفائض بلا إشارة وباللون الأسود.'],
+[7,'أول معيار في اختيار الأسواق المستهدفة (7 معايير):',['سوق كبير فقط','سوق كبير وديناميكي وفعلي','ديناميكي فقط','فعلي فقط'],1,'الجمع بين الثلاثة هو الأولوية القصوى.'],
+[7,'أسلوب تقدير البيانات المفقودة في Comtrade:',['المرآة Mirror','العينة','الاستقراء','المسح'],0,'أسلوب المرآة تستخدمه UNSD.'],
+[1,'ظهرت شبكات EDI في مرحلة ما قبل الإنترنت (1960–1990).',['صح','خطأ'],0,'ورد ضمن مراحل التطور التاريخي.'],
+[1,'معيار حماية بيانات البطاقات في التجارة الإلكترونية:',['SEO','CDN','PCI DSS','UGC'],2,'PCI DSS معيار أمان لبيانات البطاقات.'],
+[1,'بناء الثقة في الأعمال الإلكترونية خارجي فقط ولا يحتاج ثقة داخلية.',['صح','خطأ'],1,'الثقة في اتجاهين: داخلي وخارجي.'],
+[1,'أي نموذج إيرادات يقدم نسخة مجانية وأخرى مدفوعة بميزات متقدمة؟',['الترخيص','التمويل الجماعي','الفريميوم','المعاملات'],2,'الفريميوم يجمع قاعدة واسعة وترقية مدفوعة.'],
+[1,'معدل تحويل التجارة الحية 10–20% مقابل 2–3% للتقليدية.',['صح','خطأ'],0,'نص الفصل على هذه المقارنة.'],
+[2,'تجاوز الإنفاق العالمي على الإعلانات الرقمية 2024:',['230 مليار$','50 مليار$','107.5 مليار$','680 مليار$'],3,'680 مليار دولار.'],
+[2,'التسويق التقليدي يتسم بتفاعل ثنائي ومستمر.',['صح','خطأ'],1,'التقليدي أحادي الاتجاه، والإلكتروني تفاعلي.'],
+[2,'ظهر مصطلح SEO عام:',['1994','1999','2004','2016'],1,'Google عام 1998 وSEO عام 1999.'],
+[2,'مقياس مغادرة الزائر من الصفحة الأولى:',['Conversion Rate','CLV','Bounce Rate','Engagement'],2,'Bounce Rate معدل الارتداد.'],
+[3,'المرونة الرقمية تعني:',['خفض الأسعار','استمرار الخدمة رغم الأعطال والهجمات','إلغاء التحديثات','حصر التواصل بالورق'],1,'عبر النسخ الاحتياطي وخطط التعافي.'],
+[3,'CTR = النقرات ÷ الظهور × 100.',['صح','خطأ'],0,'من جدول مقاييس السوشيال ميديا.'],
+[3,'المعيار الجيد لـ NPS:',['أقل من 5','30 فأعلى','1–5%','0.05%'],1,'NPS = المروجون − المنتقدون.'],
+[3,'تقنية عرض إعلانات متسلسلة تحكي قصة تسمى:',['Geofencing','Lookalike','Sequential Messaging','Churn'],2,'الرسائل المتسلسلة.'],
+[4,'Web 1.0 كانت تفاعلية وتعتمد على محتوى المستخدم UGC.',['صح','خطأ'],1,'Web 1.0 ثابتة، وUGC ظهر في Web 2.0.'],
+[4,'المعيار المثالي لـ CLS:',['أقل من 0.1','أكثر من 4','2.5 ثانية','300ms'],0,'استقرار التصميم البصري.'],
+[4,'استراتيجية بناء روابط تعتمد على محتوى أفضل من المتصدرين:',['Skyscraper','Redirect 301','Gzip','Lazy Load'],0,'تقنية Skyscraper.'],
+[4,'إعلان YouTube مدته 6 ثوانٍ:',['Bumper','Non-Skippable','Discovery','Shorts'],0,'Bumper ويُدفع بـ CPM.'],
+[4,'MUM يفهم 75 لغة ومتعدد الوسائط.',['صح','خطأ'],0,'من تطورات Google AI.'],
+[5,'في AIDA مرحلة Desire تعني جذب الانتباه.',['صح','خطأ'],1,'جذب الانتباه هو Attention، وDesire خلق الرغبة.'],
+[5,'قاعدة الميزانية 70/20/10:',['70% مثبتة و20% واعدة و10% تجريب','70% تجريب','10% مثبتة','لا توجد'],0,'مثبتة، واعدة، تجريب.'],
+[5,'من أفضل ممارسات قائمة البريد شراء القوائم الجاهزة.',['صح','خطأ'],1,'شراء القوائم غير قانوني ويضر السمعة.'],
+[5,'الفيديو يمثل نحو ...... من حركة الإنترنت:',['22%','50%','82%','95%'],2,'82%.'],
+[5,'أساس نمو Morning Brew:',['الفروع','البريد وبرنامج إحالة','المطبوعات','المزادات'],1,'البريد وبرنامج الإحالة حقق 90% من النمو.'],
+[6,'المؤشر الرئيسي في مدخل التركيز على العلاقة:',['إيراد الصفقة','CLV','عدد الفروع','تكلفة الطباعة'],1,'قيمة العميل طوال حياته.'],
+[6,'CRM التحليلي يعتمد على التنقيب والتعلم الآلي للتنبؤ بالتسرب.',['صح','خطأ'],0,'هدفه دعم القرار وتخصيص العروض.'],
+[6,'FRT يقيس:',['تكرار الشراء','زمن الاستجابة الأولية للدعم','الشكاوى','المبيعات'],1,'المعيار أقل من ساعة.'],
+[6,'Salesforce يتصدر حصة سوق CRM بنسبة 23.8%.',['صح','خطأ'],0,'الأنسب للمؤسسات الكبيرة وB2B.'],
+[7,'UN Comtrade أنشأها:',['WHO','UNSD','IMF','ECB'],1,'قسم الإحصاء في الأمم المتحدة.'],
+[7,'الرقم الدولي المنسق في HS ستة أرقام وما زاد تكويد محلي.',['صح','خطأ'],0,'وفق اتفاق بروكسل.'],
+[7,'Global Trade Helpdesk تجمع معلوماتها من:',['وكالة واحدة','11 وكالة شريكة','3 جامعات','شركات الشحن'],1,'لتبسيط أبحاث السوق.'],
+[7,'يوجد محرك بحث واحد يغطي كل الويب فلا داعي لتنويع البحث.',['صح','خطأ'],1,'يُنصح بأكثر من محرك وأدوات AI.'],
+[7,'MacMap تستخدم أساساً للحصول على:',['التعريفات الجمركية والقيود','تصميم الشعارات','حجز النطاقات','إدارة البريد'],0,'MFN والتفضيلية والعامة.']
+];
+var cur=0,done={},score=0,total=Q.length;
+var fl=document.getElementById('filters'),box=document.getElementById('qs'),prog=document.getElementById('prog');
+var scoreEl=document.createElement('div');scoreEl.className='score';
+function pills(){fl.innerHTML='';var names=['الكل'];for(var i=1;i<=7;i++)names.push('فصل '+i);
+ names.forEach(function(n,i){var b=document.createElement('button');b.className='pill'+(i===cur?' on':'');b.textContent=n;b.onclick=function(){cur=i;pills();render()};fl.appendChild(b)});fl.appendChild(scoreEl);upd()}
+function upd(){var n=Object.keys(done).length;scoreEl.textContent='النتيجة: '+score+' / '+n+' من '+total;prog.style.width=(n/total*100)+'%'}
+function render(){box.innerHTML='';Q.forEach(function(q,idx){if(cur&&q[0]!==cur)return;
+ var d=document.createElement('div');d.className='q';var p=document.createElement('p');p.textContent='فصل '+q[0]+': '+q[1];d.appendChild(p);
+ var w=document.createElement('div');w.className='why';w.textContent='✔ '+q[4];
+ var btns=[];q[2].forEach(function(o,oi){var b=document.createElement('button');b.className='opt';b.textContent=o;btns.push(b);
+  b.onclick=function(){if(done[idx]!==undefined)return;done[idx]=oi;var ok=oi===q[3];if(ok)score++;
+   btns.forEach(function(x,xi){x.disabled=true;if(xi===q[3])x.classList.add('right');});if(!ok)b.classList.add('wrong');
+   w.classList.add('show');if(ok)burst(b);upd()};
+  if(done[idx]!==undefined){b.disabled=true;if(oi===q[3])b.classList.add('right');else if(oi===done[idx])b.classList.add('wrong');w.classList.add('show')}
+  d.appendChild(b)});d.appendChild(w);box.appendChild(d)})}
+function burst(el){el.textContent='🎉 '+el.textContent}
+pills();render();
+
+/* falling course words rain */
+var c=document.getElementById('rain'),x=c.getContext('2d');
+var words=['ROI','CRM','SEO','B2B','AIDA','CLV','HS','SPF','CTR','KPI','NPS','CAC','7Ps','LCP','تسويق','عميل','محتوى','تجارة','بيانات','أعمال','ثقة','تحليل'];
+var cols=[],fs=18,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){c.width=innerWidth;c.height=innerHeight;var n=Math.floor(c.width/(fs*3));cols=[];for(var i=0;i<n;i++)cols.push({y:Math.random()*-c.height,v:.6+Math.random()*1.4,w:words[Math.floor(Math.random()*words.length)]})}
+size();addEventListener('resize',size);
+function draw(){x.fillStyle='rgba(2,6,8,.14)';x.fillRect(0,0,c.width,c.height);x.font='700 '+fs+'px Cairo,sans-serif';x.textAlign='center';
+ cols.forEach(function(k,i){var px=(i+.5)*fs*3;x.fillStyle='rgba(127,243,255,.95)';x.fillText(k.w,px,k.y);x.fillStyle='rgba(53,230,255,.35)';x.fillText(k.w,px,k.y-fs*1.4);
+  k.y+=k.v;if(k.y>c.height+30){k.y=-20;k.w=words[Math.floor(Math.random()*words.length)];k.v=.6+Math.random()*1.4}});
+ if(!reduce)requestAnimationFrame(draw)}
+if(reduce){x.fillStyle='#020608';x.fillRect(0,0,c.width,c.height)}else draw();
+
+</script>
+</body>
+</html>
